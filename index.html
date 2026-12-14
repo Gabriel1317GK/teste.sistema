@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#173b32">
+
+    <title>Checklist do Posto</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO -->
+
+        <header class="header">
+
+            <div>
+                <span class="eyebrow">
+                    SISTEMA DE INSPEÇÃO
+                </span>
+
+                <h1>Checklist do Posto</h1>
+
+                <p>
+                    Registro de inspeções, conformidades e fotografias.
+                </p>
+            </div>
+
+            <div class="logo">
+                ✓
+            </div>
+
+        </header>
+
+
+        <!-- IDENTIFICAÇÃO -->
+
+        <section class="panel">
+
+            <h2>Identificação da inspeção</h2>
+
+            <div class="form-grid">
+
+                <label>
+                    Posto
+
+                    <input
+                        id="posto"
+                        type="text"
+                        placeholder="Nome do posto">
+                </label>
+
+
+                <label>
+                    Responsável
+
+                    <input
+                        id="responsavel"
+                        type="text"
+                        placeholder="Nome do responsável">
+                </label>
+
+
+                <label>
+                    Data
+
+                    <input
+                        id="data"
+                        type="date">
+                </label>
+
+
+                <label>
+                    Tipo de inspeção
+
+                    <select id="tipo">
+
+                        <option value="Inspeção geral">
+                            Inspeção geral
+                        </option>
+
+                        <option value="Check List">
+                            Check List
+                        </option>
+
+                        <option value="Aferições">
+                            Aferições
+                        </option>
+
+                        <option value="Drenagem">
+                            Drenagem
+                        </option>
+
+                    </select>
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESSO -->
+
+        <section class="progress-panel">
+
+            <div class="progress-heading">
+
+                <strong>
+                    Progresso da inspeção
+                </strong>
+
+                <strong id="percentual">
+                    0%
+                </strong>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div id="barraProgresso"></div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <span id="totalItens">
+                    0 itens
+                </span>
+
+                <span id="conformes">
+                    0 conformes
+                </span>
+
+                <span id="naoConformes">
+                    0 não conformes
+                </span>
+
+                <span id="pendentes">
+                    0 pendentes
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHECKLIST -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <h2>Itens de inspeção</h2>
+
+                <button
+                    id="adicionarItem"
+                    class="button button-light"
+                    type="button">
+
+                    + Novo item
+
+                </button>
+
+            </div>
+
+
+            <p class="helper">
+
+                Abra uma categoria para visualizar seus itens.
+                Cada item possui status, observação e fotografias próprias.
+
+            </p>
+
+
+            <!-- OS MENUS SERÃO GERADOS PELO JAVASCRIPT -->
+
+            <div
+                id="categorias"
+                class="categories">
+
+            </div>
+
+        </section>
+
+
+        <!-- OBSERVAÇÕES GERAIS -->
+
+        <section class="panel">
+
+            <h2>Observações gerais</h2>
+
+            <textarea
+                id="observacaoGeral"
+                rows="4"
+                placeholder="Observações gerais da inspeção...">
+
+            </textarea>
+
+        </section>
+
+
+        <!-- FINALIZAÇÃO -->
+
+        <section class="panel">
+
+            <h2>Finalização</h2>
+
+            <div class="actions">
+
+                <button
+                    id="salvar"
+                    class="button button-primary"
+                    type="button">
+
+                    Salvar inspeção
+
+                </button>
+
+
+                <button
+                    id="exportar"
+                    class="button button-light"
+                    type="button">
+
+                    Exportar relatório JSON
+
+                </button>
+
+
+                <button
+                    id="novaInspecao"
+                    class="button button-danger"
+                    type="button">
+
+                    Nova inspeção
+
+                </button>
+
+            </div>
+
+
+            <p
+                id="statusSalvamento"
+                class="save-status"
+                aria-live="polite">
+
+                Os dados são salvos automaticamente.
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
